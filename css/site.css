@@ -551,3 +551,12 @@ body.on-overview #bg{opacity:0}
 #illPage{max-width:none}
 .overview .cols .c img.ill-i{inset:0;width:100%;height:100%;object-fit:cover}
 .overview #illAcc .c{flex:1 1 0;height:auto}
+
+/* ===== performance pass: no full-screen blend layer, cheaper ghosts, no heavy shadows ===== */
+body::after{display:none}
+.ghost img{filter:grayscale(.6);mix-blend-mode:normal}
+.panel:not(.active) .ghost{display:none}
+.fig img,.duo img,.ships img{filter:none!important}
+/* big always-promoted layers (the whole deck, every track, the drifting rows) used up GPU memory and made images drop out */
+#deck,.series .track,.crowd .row,.panel .mega{will-change:auto}
+.series.active .track,.series.active .track .panel.active{will-change:transform}

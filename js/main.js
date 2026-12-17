@@ -535,7 +535,7 @@ fitO(); if (document.fonts) { document.fonts.ready.then(() => { fitO(); reframe(
 SERIES.forEach((sr, k) => {
   const key = OVERVIEW[sr.id] || sr.members[0].img;
   const c = h('div', { class: 'c sl', style: `--d:${k * .06}s;--c:${sr.color}`, role: 'button', tabindex: '0', 'aria-label': sr.name });
-  const im = h('img', { src: heroSrc(key), alt: '' });
+  const im = h('img', { src: `img/hero/sm/${key}.webp`, alt: '', decoding: 'async' });
   const lab = h('div', { class: 'label' }, `<img src="logos/${sr.id}.svg" alt=""><b>${pad(k + 1)}</b>${sr.name}<em></em>`);
   bind($('em', lab), () => T(sr.cat));
   c.append(im, lab); $('#ovCols').appendChild(c);
