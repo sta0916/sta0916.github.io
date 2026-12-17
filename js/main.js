@@ -402,7 +402,7 @@ function goTo(n) {
   cur = n;
   if (kt >= 0) { S[kt].idx = to.i; play(S[kt].panels[to.i], to.p === from.p ? dir : 1); }
   pages.forEach((pg, j) => pg.classList.toggle('active', j === page));
-  [page - 1, page, page + 1].forEach(j => { const pg = pages[j]; if (pg) $$('.track > .panel, .ghost', pg).forEach(el => $$('.fig img, .cols img, .ghost img, .wgrid img, .duo img', el).forEach(i => { if (i.dataset.src) { i.src = i.dataset.src; i.removeAttribute('data-src'); } })); });
+  [page - 1, page, page + 1].forEach(j => { const pg = pages[j]; if (pg) $$('.track > .panel, .ghost', pg).forEach(el => $$('.fig img, .cols img, .ghost img, .wgrid img, .duo img', el).forEach(i => { if (i.dataset.src) { i.decoding = 'async'; i.src = i.dataset.src; i.removeAttribute('data-src'); if (i.decode) i.decode().catch(() => {}); } })); });
   if (page === 0) { const hh = $('#hero'); hh.classList.remove('active'); void hh.offsetWidth; hh.classList.add('active'); }
   tintTo = hexRgb(kt >= 0 ? S[kt].s.color : '#ececec');
   railUpdate(); hud();
@@ -574,6 +574,39 @@ $('#notesBtn').onclick = () => { const on = !document.body.classList.contains('n
   rows.forEach(([cls, keys, hs]) => { const r = h('div', { class: 'row ' + cls });
     for (let n = 0; n < 4; n++) keys.forEach((k, i) => r.appendChild(h('img', { 'data-src': `img/hero/sm/${k}.webp`, alt: '', style: `--h:${hs[i]}%` }))); crowd.appendChild(r); });
   binds.push([$('#together'), () => { $('#together').innerHTML = UI[lang].together.join('<br>'); return null; }]); }
+
+/* ================= outline words: drawn once into a picture =================
+   An SVG filter on a big word that also slides in was re-run on every frame, which made every wheel step stutter.
+   The same hollow word (a 1px ring just outside the letters) is now drawn once on a canvas and used as a background. */
+let megaTimer;
+function bakeMegas() {
+  const els = $$('.panel .mega'); if (!els.length || !document.fonts) return;
+  const probe = getComputedStyle(els[0]);
+  if (!document.fonts.check(`${probe.fontWeight} 40px Jost`)) return;       // Jost not here: keep the filter version
+  const sc = Math.min(window.devicePixelRatio || 1, 2), c = document.createElement('canvas'), x = c.getContext('2d');
+  let k = 0;
+  const one = () => {
+    const el = els[k++]; if (!el) return;
+    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), text = el.textContent.toUpperCase(), padX = 6;
+    x.font = `${cs.fontWeight} ${fs * sc}px Jost`;
+    const m = x.measureText(text), asc = m.fontBoundingBoxAscent, desc = m.fontBoundingBoxDescent;
+    if (!(m.width > 0) || asc === undefined) { setTimeout(one, 0); return; }
+    const W = Math.ceil(m.width / sc) + padX * 2, L = fs * .9, Hh = Math.ceil(L + fs * .4);
+    c.width = Math.ceil(W * sc); c.height = Math.ceil(Hh * sc);
+    x.font = `${cs.fontWeight} ${fs * sc}px Jost`; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
+    const bx = padX * sc, by = (fs * .2 + (L - (asc + desc) / sc) / 2) * sc + asc;
+    x.globalCompositeOperation = 'source-over'; x.strokeStyle = '#fff'; x.lineWidth = 2 * sc; x.strokeText(text, bx, by);
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; x.fillText(text, bx, by);
+    x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgba(255,255,255,.11)'; x.fillRect(0, 0, c.width, c.height);
+    el.style.backgroundImage = `url(${c.toDataURL()})`; el.style.backgroundSize = `${W}px ${Hh}px`;
+    el.classList.add('baked');
+    setTimeout(one, 0);
+  };
+  one();
+}
+const scheduleMegas = () => { clearTimeout(megaTimer); megaTimer = setTimeout(bakeMegas, 300); };
+if (document.fonts) document.fonts.ready.then(scheduleMegas);
+addEventListener('resize', scheduleMegas);
 
 /* ================= loader ================= */
 { const ld = $('#loader'), t0 = performance.now(); let gone = false;

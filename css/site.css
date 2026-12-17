@@ -564,3 +564,5 @@ body::after{display:none}
 .cols .c,.cols:hover .c,.cols .c:hover,.overview .cols:hover .c,.overview .cols .c:hover{flex-grow:1;transition:transform var(--dt,2.6s) var(--out) var(--d,0s),opacity .7s ease var(--d,0s)}
 .cols .c:hover img{transform:scale(1.03)}
 .overview .cols .c:hover img{transform:scale(1.03)}
+/* outline words baked into a picture (see bakeMegas in main.js): no filter, text kept only for layout and screen readers */
+.panel .mega.baked{filter:none;color:transparent;padding:.2em 6px;margin:-.2em 0 0 -6px;background-repeat:no-repeat;background-position:0 0}
