@@ -59,7 +59,7 @@ let W = 0, H = 0, DPR = 1, dots = [];
 let tint = [236, 236, 236], tintTo = [236, 236, 236];
 const hexRgb = hx => [1, 3, 5].map(i => parseInt(hx.slice(i, i + 2), 16));
 function seed() {
-  DPR = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
+  DPR = 1; W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
   const cols = innerWidth >= innerHeight ? 9 : 5, rows = innerWidth >= innerHeight ? 5 : 9;
   dots = [];
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
@@ -67,17 +67,22 @@ function seed() {
     dots.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0 });
   }
 }
-seed(); addEventListener('resize', seed);
+seed(); addEventListener('resize', () => { seed(); bgRest = false; });
 let px = -9999, py = -9999;
-addEventListener('pointermove', e => { px = e.clientX * DPR; py = e.clientY * DPR; }, { passive: true });
+let lastMove = 0;
+addEventListener('pointermove', e => { px = e.clientX * DPR; py = e.clientY * DPR; lastMove = performance.now(); bgRest = false; }, { passive: true });
 document.addEventListener('mouseleave', () => { px = py = -9999; });
 function dot(x, y, s) {
   const r = s * .34;
   cx.moveTo(x, y); cx.lineTo(x + s - r, y); cx.quadraticCurveTo(x + s, y, x + s, y + r); cx.lineTo(x + s, y + s - r); cx.quadraticCurveTo(x + s, y + s, x + s - r, y + s);
   cx.lineTo(x + r, y + s); cx.quadraticCurveTo(x, y + s, x, y + s - r); cx.closePath();
 }
+let bgRest = false;   // true once the dots sit still on their grid points: nothing to redraw
 function drawBg() {
-  tint = tint.map((v, i) => v + (tintTo[i] - v) * .05);
+  const near = performance.now() - lastMove < 500;
+  const tinting = tint.some((v, i) => Math.abs(tintTo[i] - v) > .4);
+  if (bgRest && !near && !tinting) return;
+  tint = tint.map((v, i) => Math.abs(tintTo[i] - v) > .4 ? v + (tintTo[i] - v) * .12 : tintTo[i]);
   const R = 200 * DPR, s = 6 * DPR;
   cx.clearRect(0, 0, W, H); cx.fillStyle = `rgba(${tint.map(Math.round).join(',')},.38)`; cx.beginPath();
   for (const d of dots) {
@@ -88,6 +93,7 @@ function drawBg() {
     dot(d.x - s / 2, d.y - s / 2, s);
   }
   cx.fill();
+  bgRest = !near && !tinting && dots.every(d => Math.abs(d.vx) + Math.abs(d.vy) < .02);
 }
 
 /* ================= framing: eyes on the upper third ================= */
@@ -532,6 +538,11 @@ function fitO() {
 fitO(); if (document.fonts) { document.fonts.ready.then(() => { fitO(); reframe(); }); document.fonts.load('200 100px Jost').then(fitO).catch(() => {}); }
 
 /* ================= overview page ================= */
+// while a column grows or shrinks on hover its picture keeps its size; it is re-fitted once things settle
+let ovHover = false, ovT;
+{ const oc = $('#ovCols');
+  oc.addEventListener('mouseenter', () => { clearTimeout(ovT); ovHover = true; });
+  oc.addEventListener('mouseleave', () => { clearTimeout(ovT); ovT = setTimeout(() => { ovHover = false; reframe(); }, 900); }); }
 SERIES.forEach((sr, k) => {
   const key = OVERVIEW[sr.id] || sr.members[0].img;
   const c = h('div', { class: 'c sl', style: `--d:${k * .06}s;--c:${sr.color}`, role: 'button', tabindex: '0', 'aria-label': sr.name });
@@ -541,7 +552,7 @@ SERIES.forEach((sr, k) => {
   c.append(im, lab); $('#ovCols').appendChild(c);
   c.onclick = () => goTo(stepOf(OFF + k, 0));
   c.onkeydown = e => { if (e.key === 'Enter') c.onclick(); };
-  const fr = () => { if (c.clientHeight > 40) frame(im, key, { w: c.clientWidth, h: c.clientHeight }, { eye: mobile() ? .42 : .34, below: mobile() ? .4 : .5, top: .12, mode: 'ov' }); };
+  const fr = () => { if (ovHover) return; if (c.clientHeight > 40) frame(im, key, { w: c.clientWidth, h: c.clientHeight }, { eye: mobile() ? .42 : .34, below: mobile() ? .4 : .5, top: .12, mode: 'ov' }); };
   framers.push(fr); if (window.ResizeObserver) new ResizeObserver(fr).observe(c);
   const mb = h('button', {}, `<img src="logos/${sr.id}.svg" alt=""><span>${sr.name}</span>`);
   mb.onclick = () => { menu(false); goTo(stepOf(OFF + k, 0)); };

@@ -560,3 +560,7 @@ body::after{display:none}
 /* big always-promoted layers (the whole deck, every track, the drifting rows) used up GPU memory and made images drop out */
 #deck,.series .track,.crowd .row,.panel .mega{will-change:auto}
 .series.active .track,.series.active .track .panel.active{will-change:transform}
+/* hover no longer re-flows the columns (animating flex-grow re-laid out every picture on every frame): the hovered column is lit, the others dim */
+.cols .c,.cols:hover .c,.cols .c:hover,.overview .cols:hover .c,.overview .cols .c:hover{flex-grow:1;transition:transform var(--dt,2.6s) var(--out) var(--d,0s),opacity .7s ease var(--d,0s)}
+.cols .c:hover img{transform:scale(1.03)}
+.overview .cols .c:hover img{transform:scale(1.03)}
