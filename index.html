@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanley Chang — Character Design</title>
+<meta name="description" content="Character design portfolio of Stanley Chang (張莛詳).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+TC:wght@300;400&display=swap" rel="stylesheet">
+<script>
+/* phones get the lite version from the same address (add ?full to force the full one, ?lite to preview lite) */
+window.LITE=(function(){var q=location.search;if(/[?&]full\b/.test(q))return false;if(/[?&]lite\b/.test(q))return true;try{return matchMedia('(pointer:coarse)').matches&&matchMedia('(hover:none)').matches&&Math.min(screen.width,screen.height)<820}catch(e){return false}})();
+document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css">');
+</script>
+</head>
+<body>
+<svg class="svgdefs" width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="outline" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1" result="d"/><feComposite in="d" in2="SourceAlpha" operator="out" result="o"/><feFlood flood-color="#fff" flood-opacity=".11"/><feComposite in2="o" operator="in"/></filter></svg>
+
+<div id="loader" aria-hidden="true"><div class="ld-mark"><i></i><i></i></div><div class="ld-bar"><i></i></div></div>
+<div id="progress" aria-hidden="true"><i></i></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<!-- corner UI -->
+<a class="corner tl brand" href="#hero" data-go="0"><span class="mark"><i></i><i></i></span><span class="full">Stanley Chang</span></a>
+<div class="corner tr">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Menu"><span class="burger"><i></i><i></i></span></button>
+</div>
+<div class="corner bl"><span class="label" id="where"></span><button class="notes-btn" id="notesBtn" aria-pressed="false"><span class="sw"><i></i></span><span data-t="notes"></span></button></div>
+<div class="corner br"><span class="label" id="count"></span></div>
+
+<!-- menu overlay -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav>
+    <a href="#chars" data-go="1" data-roll="navWorks" data-n="01"></a>
+    <a href="#brand" data-go="2" data-roll="navBrand" data-n="02"></a>
+    <a href="#three" data-go="3" data-roll="nav3d" data-n="03"></a>
+    <a href="#contact" data-go="4" data-roll="navContact" data-n="04"></a>
+  </nav>
+  <div class="menu-series" id="menuSeries"></div>
+  <div class="menu-foot"><div class="menu-lang"><span class="label" data-t="language"></span><button class="lang" id="langBtn" aria-label="Language / 語言"><span class="opt" data-lang="en"><span class="rl" data-fix="EN"></span></span><span class="opt" data-lang="zh"><span class="rl" data-fix="繁中"></span></span></button></div><div class="menu-mail"><span class="label" data-t="contactKicker"></span><a class="mail rl-link" id="menuMail"></a></div></div>
+</div>
+
+<div id="deck">
+<!-- HERO: full-bleed darkened carousel -->
+<section class="page hero" id="hero">
+  <div class="slides" id="slides"></div>
+  <div class="shade"></div>
+  <div class="hero-copy">
+    <div class="status sl" style="--d:.04s"><i></i><span data-t="role"></span><b>·</b><span data-t="contactKicker"></span></div>
+    <h1 class="wordmark sl" style="--d:.18s" aria-label="Portfolio">PORTFOLI<span class="o" aria-hidden="true"></span></h1>
+    <p class="sl" style="--d:.3s" data-t="heroLine"></p>
+    <div class="hero-btns"><a class="btn sl" style="--d:.38s" href="#overview" data-go="1"><span class="rl" data-roll="heroCta"></span><i></i></a><a class="btn alt sl" style="--d:.44s" href="#contact" data-go="4"><span class="rl" data-roll="contactBtn"></span><i></i></a></div>
+  </div>
+  <div class="slide-ui"><span class="label" id="slideName"></span><div class="bars" id="bars"></div></div>
+</section>
+
+<section class="page overview" id="overview">
+  <div class="acc on"><button class="acc-h"><span class="label">01</span><h2 data-t="navWorks"></h2><span class="label">07</span><span class="acc-plus"></span></button><div class="acc-b"><div class="cols" id="ovCols"></div></div></div>
+  <div class="acc"><button class="acc-h"><span class="label">02</span><h2 data-t="navBrand"></h2><span class="label">03</span><span class="acc-plus"></span></button><div class="acc-b"><div class="cols" id="illAcc"></div></div></div>
+  <div class="acc"><button class="acc-h"><span class="label">03</span><h2 data-t="nav3d"></h2><span class="label" data-t="soon"></span><span class="acc-plus"></span></button><div class="acc-b"><div class="acc-in"><div class="slots"><div class="slot"><span class="label">.glb</span></div><div class="slot"><span class="label">.glb</span></div><div class="slot"><span class="label">.glb</span></div></div><p class="note" data-t="d3Note"></p></div></div></div>
+</section>
+
+<!-- one page per series; each series scrolls sideways -->
+<div id="seriesWrap"></div>
+
+<section class="page block" id="brand">
+  <div class="block-head"><span class="label">02</span><h2 data-t="brandTitle"></h2><span class="label">03</span></div>
+  <div class="ill" id="illPage"></div>
+</section>
+
+<section class="page block" id="three">
+  <div class="block-head"><span class="label">03</span><h2 data-t="d3Title"></h2><span class="label" data-t="soon"></span></div>
+  <div class="slots"><div class="slot cube"><span class="label">.glb</span></div><div class="slot cube"><span class="label">.glb</span></div><div class="slot cube"><span class="label">.glb</span></div></div>
+  <p class="note" data-t="d3Note"></p>
+</section>
+
+<footer class="page contact" id="contact">
+  <div class="crowd" id="crowd" aria-hidden="true"></div>
+  <div class="c-main">
+    <div class="c-left">
+      <div class="status"><i></i><span data-t="contactKicker"></span></div>
+      <div class="big" id="together"></div>
+      <div class="who">Stanley Chang<span>張莛詳</span></div>
+    </div>
+    <div class="c-right">
+      <p data-t="contactLine"></p>
+      <div class="links" id="links"></div>
+    </div>
+  </div>
+  <div class="foot"><span class="label">© 2026 Stanley Chang</span><a class="top-btn" href="#hero" data-go="0" aria-label="Back to top"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor"><path d="M2 8l4-4 4 4"/></svg></a></div>
+</footer>
+
+</div>
+<nav class="rail" id="rail" aria-label="Series"></nav>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <div class="lb-bar"><span class="label" id="lbCap"></span><span class="label lb-hint" data-t="zoomHint"></span><button class="label" id="lbX" data-t="close"></button></div>
+  <div class="lb-view">
+    <button class="arrow" id="lbPrev" aria-label="Previous"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M10 3 5 8l5 5"/></svg></button>
+    <div class="lb-pic"><img id="lbImg" alt=""></div>
+    <button class="arrow" id="lbNext" aria-label="Next"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M6 3l5 5-5 5"/></svg></button>
+  </div>
+</div>
+
+<script src="js/content.js"></script>
+<script src="js/meta.js"></script>
+<script>document.write('<script src="js/'+(LITE?'lite':'main')+'.js"><\/script>');</script>
+</body>
+</html>
