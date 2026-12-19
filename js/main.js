@@ -604,14 +604,18 @@ function bakeMegas() {
   };
   one();
 }
-const scheduleMegas = () => { clearTimeout(megaTimer); megaTimer = setTimeout(bakeMegas, 300); };
+const scheduleMegas = () => { clearTimeout(megaTimer); megaTimer = setTimeout(() => $('#loader').classList.contains('done') ? bakeMegas() : scheduleMegas(), 300); };   // never during the loader
 if (document.fonts) document.fonts.ready.then(scheduleMegas);
 addEventListener('resize', scheduleMegas);
 
 /* ================= loader ================= */
-{ const ld = $('#loader'), t0 = performance.now(); let gone = false;
-  const done = () => { if (gone) return; gone = true; setTimeout(() => { ld.classList.add('done'); const hh = $('#hero'); hh.classList.remove('active'); void hh.offsetWidth; hh.classList.add('active'); }, Math.max(0, 1300 - (performance.now() - t0))); };
-  addEventListener('load', done); setTimeout(done, 3500); }
+{ const ld = $('#loader'); let t0 = 0, loaded = false, gone = false;
+  const finish = () => { if (gone || !t0 || !loaded) return; gone = true;
+    setTimeout(() => { ld.classList.add('done'); const hh = $('#hero'); hh.classList.remove('active'); void hh.offsetWidth; hh.classList.add('active'); }, Math.max(0, 2000 - (performance.now() - t0))); };   // slide (1.55s) + short hold
+  const start = () => { if (t0) return; t0 = performance.now(); ld.classList.add('go'); finish(); };
+  requestAnimationFrame(() => requestAnimationFrame(start));
+  addEventListener('load', () => { loaded = true; finish(); });
+  setTimeout(() => { loaded = true; start(); finish(); }, 5000); }
 
 /* ================= custom cursor ================= */
 if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
