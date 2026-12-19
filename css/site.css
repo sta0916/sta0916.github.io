@@ -586,3 +586,7 @@ body::after{display:none}
 .rail .nb{height:52px;padding:4px 0}
 .rail{padding:10px 0;gap:2px}
 @media (max-width:900px){.rail .cur span{display:none}}
+
+/* brand: no logo motion; name uses the same pill hover as .btn */
+.brand .full{display:inline-flex;align-items:center;height:34px;padding:0 16px 0 18px;border:1px solid var(--line2);border-radius:999px;transition:background .3s,color .3s}
+.brand:hover .full{background:var(--ink);color:var(--bg)}

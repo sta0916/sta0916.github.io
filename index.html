@@ -11,7 +11,7 @@
 <script>
 /* phones get the lite version from the same address (add ?full to force the full one, ?lite to preview lite) */
 window.LITE=(function(){var q=location.search;if(/[?&]full\b/.test(q))return false;if(/[?&]lite\b/.test(q))return true;try{return matchMedia('(pointer:coarse)').matches&&matchMedia('(hover:none)').matches&&Math.min(screen.width,screen.height)<820}catch(e){return false}})();
-document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=20261219f">');
+document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=20261219g">');
 </script>
 </head>
 <body>
@@ -103,8 +103,8 @@ document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=
   </div>
 </div>
 
-<script src="js/content.js?v=20261219f"></script>
-<script src="js/meta.js?v=20261219f"></script>
-<script>document.write('<script src="js/'+(LITE?'lite':'main')+'.js?v=20261219f"><\/script>');</script>
+<script src="js/content.js?v=20261219g"></script>
+<script src="js/meta.js?v=20261219g"></script>
+<script>document.write('<script src="js/'+(LITE?'lite':'main')+'.js?v=20261219g"><\/script>');</script>
 </body>
 </html>

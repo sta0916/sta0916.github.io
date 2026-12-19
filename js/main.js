@@ -645,16 +645,3 @@ showSlide(0);
 requestAnimationFrame(loop);
 })();
 
-/* brand mark: replay slide-in on hover; never cancel mid-way, ignore re-entry while playing */
-(() => {
-  const br = document.querySelector('.brand'); if (!br || !br.animate) return;
-  const sqs = [...br.querySelectorAll('.mark .sq')]; let busy = false;
-  br.addEventListener('pointerenter', () => {
-    if (busy) return; busy = true;
-    const run = sqs.map(q => [
-      q.animate([{ transform: 'translate(17px,0)' }, { transform: 'translate(0,0)' }], { duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)' }),
-      q.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 190, easing: 'linear', fill: 'both' })
-    ]).flat();
-    Promise.all(run.map(a => a.finished.catch(() => 0))).then(() => { busy = false; });
-  });
-})();
