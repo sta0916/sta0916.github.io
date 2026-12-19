@@ -11,7 +11,7 @@
 <script>
 /* phones get the lite version from the same address (add ?full to force the full one, ?lite to preview lite) */
 window.LITE=(function(){var q=location.search;if(/[?&]full\b/.test(q))return false;if(/[?&]lite\b/.test(q))return true;try{return matchMedia('(pointer:coarse)').matches&&matchMedia('(hover:none)').matches&&Math.min(screen.width,screen.height)<820}catch(e){return false}})();
-document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=20261219h">');
+document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=20261219i">');
 </script>
 </head>
 <body>
@@ -22,7 +22,7 @@ document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <!-- corner UI -->
-<a class="corner tl brand" href="#hero" data-go="0"><span class="mark"><svg class="lg" viewBox="0 0 20 20" aria-hidden="true"><defs><mask id="rC" maskUnits="userSpaceOnUse" x="-12" y="-12" width="44" height="44"><rect x="-12" y="-12" width="44" height="44" fill="#fff"/><path class="sq" fill="#000" d="M9 9H16A4 4 0 0 1 20 13V16A4 4 0 0 1 16 20H13A4 4 0 0 1 9 16Z"/></mask><mask id="sC" maskUnits="userSpaceOnUse" x="-12" y="-12" width="44" height="44"><rect x="-12" y="-12" width="44" height="44" fill="#fff"/><path fill="#000" fill-rule="evenodd" d="M0 0H9A6 6 0 0 1 15 6V9A6 6 0 0 1 9 15H6A6 6 0 0 1 0 9ZM.9 .9H9A5.1 5.1 0 0 1 14.1 6V9A5.1 5.1 0 0 1 9 14.1H6A5.1 5.1 0 0 1 .9 9Z"/></mask></defs><path fill="currentColor" fill-rule="evenodd" d="M0 0H9A6 6 0 0 1 15 6V9A6 6 0 0 1 9 15H6A6 6 0 0 1 0 9ZM.9 .9H9A5.1 5.1 0 0 1 14.1 6V9A5.1 5.1 0 0 1 9 14.1H6A5.1 5.1 0 0 1 .9 9Z" mask="url(#rC)"/><g mask="url(#sC)"><path class="sq" fill="currentColor" d="M9 9H16A4 4 0 0 1 20 13V16A4 4 0 0 1 16 20H13A4 4 0 0 1 9 16Z"/></g></svg></span><span class="full">Stanley Chang</span></a>
+<a class="corner tl brand" href="#hero" data-go="0"><span class="mark"><svg class="lg" viewBox="0 0 20 20" aria-hidden="true"><defs><mask id="rC" maskUnits="userSpaceOnUse" x="-12" y="-12" width="44" height="44"><rect x="-12" y="-12" width="44" height="44" fill="#fff"/><path class="sq" fill="#000" d="M9 9H16A4 4 0 0 1 20 13V16A4 4 0 0 1 16 20H13A4 4 0 0 1 9 16Z"/></mask><mask id="sC" maskUnits="userSpaceOnUse" x="-12" y="-12" width="44" height="44"><rect x="-12" y="-12" width="44" height="44" fill="#fff"/><path fill="#000" fill-rule="evenodd" d="M0 0H9A6 6 0 0 1 15 6V9A6 6 0 0 1 9 15H6A6 6 0 0 1 0 9ZM.9 .9H9A5.1 5.1 0 0 1 14.1 6V9A5.1 5.1 0 0 1 9 14.1H6A5.1 5.1 0 0 1 .9 9Z"/></mask></defs><path fill="currentColor" fill-rule="evenodd" d="M0 0H9A6 6 0 0 1 15 6V9A6 6 0 0 1 9 15H6A6 6 0 0 1 0 9ZM.9 .9H9A5.1 5.1 0 0 1 14.1 6V9A5.1 5.1 0 0 1 9 14.1H6A5.1 5.1 0 0 1 .9 9Z" mask="url(#rC)"/><g mask="url(#sC)"><path class="sq" fill="currentColor" d="M9 9H16A4 4 0 0 1 20 13V16A4 4 0 0 1 16 20H13A4 4 0 0 1 9 16Z"/></g></svg></span><span class="full rl">Stanley Chang</span></a>
 <div class="corner tr">
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Menu"><span class="burger"><i></i><i></i></span></button>
 </div>
@@ -103,8 +103,8 @@ document.write('<link rel="stylesheet" href="css/'+(LITE?'lite':'site')+'.css?v=
   </div>
 </div>
 
-<script src="js/content.js?v=20261219h"></script>
-<script src="js/meta.js?v=20261219h"></script>
-<script>document.write('<script src="js/'+(LITE?'lite':'main')+'.js?v=20261219h"><\/script>');</script>
+<script src="js/content.js?v=20261219i"></script>
+<script src="js/meta.js?v=20261219i"></script>
+<script>document.write('<script src="js/'+(LITE?'lite':'main')+'.js?v=20261219i"><\/script>');</script>
 </body>
 </html>

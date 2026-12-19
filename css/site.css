@@ -587,10 +587,5 @@ body::after{display:none}
 .rail{padding:10px 0;gap:2px}
 @media (max-width:900px){.rail .cur span{display:none}}
 
-/* brand: no logo motion; name uses the same pill hover as .btn */
-.brand .full{display:inline-flex;align-items:center;height:34px;padding:0 16px 0 18px;border:1px solid var(--line2);border-radius:999px;transition:background .3s,color .3s}
-.brand:hover .full{background:var(--ink);color:var(--bg)}
-
-/* loader timeline starts only once the page is idle (class .go), so heavy startup work can't stutter it */
-#loader:not(.go) .ld-mark .sq,#loader:not(.go) .ld-bar i{animation-play-state:paused}
-.ld-bar i{animation-duration:1.9s}
+/* brand name: uses the .rl 3D roll hover (a:hover > .rl) */
+.brand .full.rl{display:inline-flex}

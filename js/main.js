@@ -40,6 +40,7 @@ function setLang(l) {
   hud();
 }
 $$('.lang [data-fix]').forEach(el => roll(el, el.dataset.fix));
+roll($('.brand .full'), SITE.name);
 $('#langBtn').onclick = () => { $('#langBtn').classList.toggle('flip'); setLang(lang === 'en' ? 'zh' : 'en'); };
 
 /* ================= menu ================= */
