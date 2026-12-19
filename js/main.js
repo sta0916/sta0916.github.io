@@ -619,16 +619,18 @@ if (matchMedia('(hover:hover) and (pointer:fine)').matches && !reduce) {
   const dot = h('div', { class: 'cur-dot' }), ring = h('div', { class: 'cur-ring' });
   document.body.append(dot, ring);
   let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, sc = 1;
-  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; document.body.classList.remove('cur-hide');
+  addEventListener('pointermove', e => { x = e.clientX; y = e.clientY; dot.style.transform = `translate3d(${x}px,${y}px,0)`; document.body.classList.remove('cur-hide');
     const t = e.target;
     ring.classList.toggle('link', !!t.closest('a, button, .tile, .cols .c, .spot, .lang, .acc-h'));
     dot.classList.toggle('plus', !!t.closest('.lb-pic'));
   }, { passive: true });
   document.addEventListener('mouseleave', () => document.body.classList.add('cur-hide'));
   addEventListener('pointerdown', () => sc = .82); addEventListener('pointerup', () => sc = 1);
-  (function tick() {
-    rx += (x - rx) * .2; ry += (y - ry) * .2;
-    dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+  let last = performance.now();
+  (function tick(now = performance.now()) {
+    const k = 1 - Math.pow(1 - .55, Math.min((now - last) / 16.7, 3)); last = now;   // same feel at any frame rate
+    rx += (x - rx) * k; ry += (y - ry) * k;
+    if (Math.abs(x - rx) < .05) rx = x; if (Math.abs(y - ry) < .05) ry = y;
     ring.style.transform = `translate3d(${rx}px,${ry}px,0) scale(${sc})`;
     requestAnimationFrame(tick);
   })();
