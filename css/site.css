@@ -568,10 +568,9 @@ body::after{display:none}
 .mark svg,.ld-mark svg{width:100%;height:100%;display:block;color:var(--ink);overflow:visible}
 .ld-mark{width:72px;height:72px}
 .ld-mark i{display:none}
-.ld-mark .sq{animation:ldSlide 1.4s cubic-bezier(.16,1,.3,1) .15s both,ldFade .142s linear .15s both}
+.ld-mark .sq{animation:ldSlide 1.4s cubic-bezier(.16,1,.3,1) .15s both,ldFade .242s linear .15s both}
 @keyframes ldFade{from{opacity:0}to{opacity:1}}
 @keyframes ldSlide{from{transform:translate(17px,0)}to{transform:translate(0,0)}}
-.brand:hover .mark .sq{animation:ldSlide 1.1s cubic-bezier(.16,1,.3,1) 1 both,ldFade .112s linear 1 both}
 
 /* right rail: fixed size regardless of series (name length / panel count) */
 .rail .cur{justify-content:flex-start;gap:10px;box-sizing:border-box;flex:none}
