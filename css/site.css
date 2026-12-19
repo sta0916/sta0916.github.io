@@ -48,9 +48,6 @@ body::after{content:"";position:fixed;inset:0;z-index:300;pointer-events:none;op
 body.on-series .corner.br,body.at-end .corner.bl,body.at-end .corner.br,body.on-hero .corner.br{opacity:0;pointer-events:none}
 .brand{gap:12px;font-family:var(--en);font-size:var(--t-small);font-weight:400;letter-spacing:.22em;text-transform:uppercase}
 .mark{width:24px;height:24px;position:relative;flex:none}
-.mark i{position:absolute;border:1.5px solid var(--ink);border-radius:0 6px 6px 6px}
-.mark i:first-child{left:0;top:0;width:15px;height:15px}
-.mark i:last-child{right:0;bottom:0;width:11px;height:11px;background:var(--ink);border-radius:0 4px 4px 4px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;cursor:pointer}
 .lang .opt{width:46px;height:26px;display:grid;place-items:center;font-family:var(--zh);font-size:var(--t-label);letter-spacing:.08em;border-radius:999px;color:var(--mute);transition:background .35s,color .35s}
 .lang .opt.on{background:var(--ink);color:var(--bg)}
@@ -566,3 +563,11 @@ body::after{display:none}
 .overview .cols .c:hover img{transform:scale(1.03)}
 /* outline words baked into a picture (see bakeMegas in main.js): no filter, text kept only for layout and screen readers */
 .panel .mega.baked{filter:none;color:transparent;padding:.2em 6px;margin:-.2em 0 0 -6px;background-repeat:no-repeat;background-position:0 0}
+
+/* logo: outline square + solid square, XOR'd — where they overlap the colours invert (two masks in the svg) */
+.mark svg,.ld-mark svg{width:100%;height:100%;display:block;color:var(--ink);overflow:visible}
+.ld-mark{width:72px;height:72px}
+.ld-mark i{display:none}
+.ld-mark .sq{animation:ldSlide 1.9s cubic-bezier(.65,0,.25,1) infinite}
+@keyframes ldSlide{0%{transform:translate(9px,9px)}38%,62%{transform:translate(0,0)}100%{transform:translate(9px,9px)}}
+.brand:hover .mark .sq{animation:ldSlide 1.1s cubic-bezier(.65,0,.25,1) 1}
