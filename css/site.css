@@ -581,3 +581,8 @@ body::after{display:none}
 @media (max-width:900px){.rail .cur span{display:none}}
 .rail .nb{height:60px;box-sizing:border-box;justify-content:center;flex:none}
 .rail .nb.up{justify-content:flex-end}.rail .nb.down{justify-content:flex-start}
+.rail .cur span{height:122px}
+.rail .cur{padding:12px 0;gap:8px;margin:2px 0}
+.rail .nb{height:52px;padding:4px 0}
+.rail{padding:10px 0;gap:2px}
+@media (max-width:900px){.rail .cur span{display:none}}
