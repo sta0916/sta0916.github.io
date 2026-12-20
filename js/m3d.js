@@ -9,7 +9,7 @@
     b.type = 'button'; b.setAttribute('aria-label', '3D · ' + m.title);
     b.innerHTML = '<span class="m3d-views">' + VIEWS.map(v =>
       '<span class="m3d-v"><img src="img/3d/' + m.id + '-' + v + '.webp" alt="' + m.title + ' · ' + v + '" decoding="async" draggable="false"><i data-t="v' + v[0].toUpperCase() + v.slice(1) + '"></i></span>').join('') +
-      '</span><span class="m3d-cap"><b>' + m.title + '</b><em data-t="m3dOpen"></em><span class="m3d-go" aria-hidden="true"></span></span>';
+      '</span><span class="m3d-cap"><b>' + m.title + '</b><em data-t="' + (window.LITE ? 'm3dOpenTouch' : 'm3dOpen') + '"></em><span class="m3d-go" aria-hidden="true"></span></span>';
     b.addEventListener('click', () => open(m));
     return b;
   }
@@ -38,7 +38,7 @@
     return ov;
   }
   const loadBundle = () => window.Viewer3D ? Promise.resolve() : (loadingScript = loadingScript || new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = 'js/viewer3d.js?v=20261220b'; s.onload = ok; s.onerror = () => { loadingScript = null; no(); }; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'js/viewer3d.js?v=20261220c'; s.onload = ok; s.onerror = () => { loadingScript = null; no(); }; document.head.appendChild(s);
   }));
 
   function open(m) {
@@ -46,7 +46,7 @@
     o.querySelector('.v3d-title').textContent = m.title;
     VIEWS.concat('reset').forEach(v => o.querySelector('[data-v="' + v + '"]').textContent = L(v === 'reset' ? 'vReset' : 'v' + v[0].toUpperCase() + v.slice(1)));
     const x = o.querySelector('.v3d-x'); x.textContent = '✕'; x.setAttribute('aria-label', L('vClose'));
-    o.querySelector('.v3d-hint').textContent = L('vHint');
+    o.querySelector('.v3d-hint').textContent = L(window.LITE ? 'vHintTouch' : 'vHint');
     const ld = o.querySelector('.v3d-load'); ld.textContent = L('vLoad'); ld.classList.add('on');
     o.classList.add('on'); document.body.classList.add('v3d-open');
     loadBundle().then(() => {

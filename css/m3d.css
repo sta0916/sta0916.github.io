@@ -1,11 +1,12 @@
 /* ===== 3D works: three-view preview card ===== */
 .m3d{display:flex;flex-direction:column;min-height:0}
 .m3d-card{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;background:none;border:0;padding:0}
-.m3d-views{display:flex;gap:12px;flex:1;min-height:0;justify-content:center}
-.m3d-v{position:relative;flex:none;height:100%;aspect-ratio:3/5;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:0 16px 16px 16px;background:radial-gradient(120% 80% at 50% 38%,rgba(255,255,255,.07),rgba(255,255,255,.015) 70%);overflow:hidden;transition:border-color .35s,background .35s}
+.m3d-views{display:flex;gap:0;flex:1;min-height:0;align-self:center;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:0 16px 16px 16px;background:radial-gradient(120% 80% at 50% 38%,rgba(255,255,255,.07),rgba(255,255,255,.015) 70%);overflow:hidden;transition:border-color .35s}
+.m3d-v{position:relative;flex:none;height:100%;aspect-ratio:3/5;overflow:hidden}
+.m3d-v+.m3d-v::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:var(--line,rgba(255,255,255,.14));z-index:1}
 .m3d-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .8s cubic-bezier(.12,.9,.18,1)}
 .m3d-v i{position:absolute;left:14px;bottom:12px;font-style:normal;font-family:var(--en,sans-serif);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute,#8e8e94)}
-.m3d-card:hover .m3d-v{border-color:rgba(255,255,255,.4)}
+.m3d-card:hover .m3d-views{border-color:rgba(255,255,255,.4)}
 .m3d-card:hover .m3d-v img{transform:scale(1.03)}
 .m3d-cap{display:flex;align-items:baseline;justify-content:center;gap:16px;flex:none;padding-bottom:2px}
 .m3d-cap b{font-family:var(--en,sans-serif);font-weight:300;font-size:20px;letter-spacing:.04em}
@@ -36,7 +37,6 @@ body.v3d-open{overflow:hidden}
 
 @media (max-width:900px){
   .m3d-v i{bottom:auto;top:10px;left:10px;font-size:9px;letter-spacing:.18em}
-  .m3d-views{gap:8px;justify-content:center}
   .m3d-cap{flex-wrap:wrap;gap:4px 12px}
   .m3d-cap b{font-size:17px}
   .m3d-cap em{font-size:12px}
@@ -50,5 +50,5 @@ body.v3d-open{overflow:hidden}
 /* phone: the card sits in a normal-flow accordion, so give it a height of its own */
 .acc-clip .m3d{height:auto}
 .acc-clip .m3d-card{flex:none}
-.acc-clip .m3d-views{flex:none;height:auto}
+.acc-clip .m3d-views{flex:none;height:auto;align-self:stretch}
 .acc-clip .m3d-v{height:auto;flex:1 1 0;min-width:0;aspect-ratio:3/5}
