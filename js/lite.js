@@ -64,7 +64,7 @@
   <div class="acc-m on"><button class="sec-h" type="button"><span class="num">01</span><h2 data-t="navWorks"></h2><span class="num">07</span><i class="pl"></i></button><div class="acc-body"><div class="acc-clip"><div class="ov-wrap"><div id="list" class="ov-list"></div></div></div></div></div>
   <div class="acc-m"><button class="sec-h" id="sec-brand" type="button"><span class="num">02</span><h2 data-t="navBrand"></h2><span class="num">03</span><i class="pl"></i></button><div class="acc-body"><div class="acc-clip">
   <div class="ov-list ill-list">${[1, 2, 3].map(n => `<a class="ov-card" href="#ill-${n}" style="--c:#9fb4c8">${img(work('illustration', 'ill-' + n), 'Illustration 0' + n, 'ov-img')}<span class="ov-label"><b>0${n}</b><span class="ov-name">Illustration 0${n}</span></span></a>`).join('')}</div></div></div></div>
-  <div class="acc-m"><button class="sec-h" id="sec-3d" type="button"><span class="num">03</span><h2 data-t="nav3d"></h2><span class="num" data-t="soon"></span><i class="pl"></i></button><div class="acc-body"><div class="acc-clip"><p class="acc-note" data-t="d3Note"></p></div></div></div>
+  <div class="acc-m"><button class="sec-h" id="sec-3d" type="button"><span class="num">03</span><h2 data-t="nav3d"></h2><span class="num">01</span><i class="pl"></i></button><div class="acc-body"><div class="acc-clip"><div class="m3d" data-m3d></div></div></div></div>
 </section>
 <main id="series"></main>
 <section class="illsec" id="ill">
@@ -333,6 +333,7 @@
     if (big) requestAnimationFrame(() => { view.scrollLeft = (view.scrollWidth - view.clientWidth) / 2; });
   });
 
+  window.M3D && M3D.scan();
   setLang(lang); heroInit();
   requestAnimationFrame(() => requestAnimationFrame(() => $('#top').classList.add('in')));
 })();

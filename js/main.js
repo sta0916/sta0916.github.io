@@ -412,7 +412,7 @@ function goTo(n) {
 const next = () => goTo(cur + 1), prev = () => goTo(cur - 1);
 
 addEventListener('wheel', e => {
-  if ($('#lb').classList.contains('on') || document.body.classList.contains('menu-open')) return;
+  if ($('#lb').classList.contains('on') || document.body.classList.contains('menu-open') || document.body.classList.contains('v3d-open')) return;
   if (e.target.closest('.drawer')) return;           // an open drawer never turns the page
   const sc = e.target.closest('.wscroll');
   if (sc && sc.scrollHeight > sc.clientHeight + 2) {
@@ -427,13 +427,13 @@ addEventListener('wheel', e => {
   d > 0 ? next() : prev();
 }, { passive: false });
 addEventListener('keydown', e => {
-  if ($('#lb').classList.contains('on') || document.body.classList.contains('menu-open') || busy) return;
+  if ($('#lb').classList.contains('on') || document.body.classList.contains('menu-open') || document.body.classList.contains('v3d-open') || busy) return;
   if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); next(); }
   if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
 });
 // touch: a swipe in any direction is one step (up or left = next)
 let t0 = null;
-addEventListener('touchstart', e => { if (e.target.closest('.drawer,.lb,.wscroll')) return; t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+addEventListener('touchstart', e => { if (e.target.closest('.drawer,.lb,.wscroll,.v3d')) return; t0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
 addEventListener('touchend', e => {
   if (!t0) return; const dx = e.changedTouches[0].clientX - t0[0], dy = e.changedTouches[0].clientY - t0[1]; t0 = null;
   if (busy || Math.max(Math.abs(dx), Math.abs(dy)) < 40) return;

@@ -59,7 +59,7 @@ window.UI = {
     finals: 'Final design', process: 'Process',
     members: 'Characters',
     brandTitle: 'Illustration',
-    d3Title: '3D Works', d3Note: 'Interactive model viewer (.glb). Models are being prepared.',
+    d3Title: '3D Works', d3Note: 'Click a model to rotate and zoom.', m3dOpen: 'Click to view in 3D · rotate & zoom', vFront: 'Front', vSide: 'Side', vBack: 'Back', vReset: 'Reset', vHint: 'Drag to rotate · scroll or pinch to zoom · right-drag to pan', vLoad: 'Loading model…', vClose: 'Close',
     soon: 'Coming soon',
     contactKicker: 'Open for commissions & collaboration',
     contactLine: 'Character design, skin concepts and visual development for games and original IP.',
@@ -80,7 +80,7 @@ window.UI = {
     finals: '完稿', process: '草稿與過程',
     members: '角色',
     brandTitle: '插畫',
-    d3Title: '3D Works', d3Note: '可旋轉的 3D 模型展示（.glb），作品整理中。',
+    d3Title: '3D Works', d3Note: '點擊模型即可旋轉、縮放。', m3dOpen: '點擊進入 3D 檢視 · 旋轉、縮放', vFront: '正面', vSide: '側面', vBack: '背面', vReset: '重置', vHint: '拖曳旋轉 · 滾輪或雙指縮放 · 右鍵拖曳平移', vLoad: '模型載入中…', vClose: '關閉',
     soon: '即將公開',
     contactKicker: '開放接案與合作',
     contactLine: '角色設計、造型概念，以及遊戲與原創 IP 的視覺開發。',
@@ -346,3 +346,6 @@ window.NOTES = {
 };
 /* representative figure for each series on the overview page */
 window.OVERVIEW = { electricus: 'columnus', 'project-bone': 'airi', zata: 'zata', stella: 'stella', jax: 'jax', emilia: 'emilia', others: 'soul-2' };
+
+/* 3D works: previews are pre-rendered turnaround views (img/3d/<id>-front|side|back.webp); the viewer loads the .glb on click */
+const MODELS3D = [{ id: 'thin-body', title: 'Thin Body', glb: 'models/thin-body.glb' }];
