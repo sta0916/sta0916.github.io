@@ -4,7 +4,7 @@
 .m3d-views{display:flex;gap:0;flex:1;min-height:0;align-self:center;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:0 16px 16px 16px;background:radial-gradient(120% 80% at 50% 38%,rgba(255,255,255,.07),rgba(255,255,255,.015) 70%);overflow:hidden;transition:border-color .35s}
 .m3d-v{position:relative;flex:none;height:100%;aspect-ratio:3/5;overflow:hidden}
 .m3d-v+.m3d-v::before{content:"";position:absolute;left:0;top:12%;bottom:12%;width:1px;background:var(--line,rgba(255,255,255,.14));z-index:1}
-.m3d-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:transform .8s cubic-bezier(.12,.9,.18,1)}
+.m3d-v img{position:absolute;left:0;top:5%;width:100%;height:90%;object-fit:contain;pointer-events:none;transition:transform .8s cubic-bezier(.12,.9,.18,1)}
 .m3d-v i{position:absolute;left:14px;bottom:12px;font-style:normal;font-family:var(--en,sans-serif);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute,#8e8e94)}
 .m3d-card:hover .m3d-views{border-color:rgba(255,255,255,.4)}
 .m3d-card:hover .m3d-v img{transform:scale(1.03)}
@@ -16,7 +16,7 @@
 .m3d-card:hover .m3d-go{width:34px;opacity:1}
 
 /* page placements */
-#three .m3d{height:clamp(260px,calc(100svh - 330px),680px)}
+#three .m3d{height:clamp(280px,calc(100svh - 285px),740px)}
 .acc-in .m3d{height:100%}
 
 /* ===== viewer overlay ===== */
@@ -52,3 +52,4 @@ body.v3d-open{overflow:hidden}
 .acc-clip .m3d-card{flex:none}
 .acc-clip .m3d-views{flex:none;height:auto;align-self:stretch}
 .acc-clip .m3d-v{height:auto;flex:1 1 0;min-width:0;aspect-ratio:3/5}
+#three{padding-bottom:34px}

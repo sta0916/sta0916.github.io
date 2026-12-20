@@ -38,7 +38,7 @@
     return ov;
   }
   const loadBundle = () => window.Viewer3D ? Promise.resolve() : (loadingScript = loadingScript || new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = 'js/viewer3d.js?v=20261220c'; s.onload = ok; s.onerror = () => { loadingScript = null; no(); }; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'js/viewer3d.js?v=20261220d'; s.onload = ok; s.onerror = () => { loadingScript = null; no(); }; document.head.appendChild(s);
   }));
 
   function open(m) {
