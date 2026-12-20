@@ -17,6 +17,12 @@
     document.querySelectorAll('[data-m3d]:not([data-built])').forEach(host => {
       host.dataset.built = '1';
       MODELS3D.forEach(m => host.appendChild(card(m)));
+      if (!window.LITE && window.ResizeObserver) new ResizeObserver(() => {        // desktop: frame width follows its height (three 3:5 views)
+        host.querySelectorAll('.m3d-card').forEach(cd => {
+          const cap = cd.querySelector('.m3d-cap'), h = host.clientHeight - cap.offsetHeight - 14;
+          if (h > 0) cd.style.width = Math.min(h * 1.8, host.clientWidth) + 'px';
+        });
+      }).observe(host);
     });
   }
 
@@ -38,7 +44,7 @@
     return ov;
   }
   const loadBundle = () => window.Viewer3D ? Promise.resolve() : (loadingScript = loadingScript || new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = 'js/viewer3d.js?v=20261220d'; s.onload = ok; s.onerror = () => { loadingScript = null; no(); }; document.head.appendChild(s);
+    const s = document.createElement('script'); s.src = 'js/viewer3d.js?v=20261220g'; s.onload = ok; s.onerror = () => { loadingScript = null; no(); }; document.head.appendChild(s);
   }));
 
   function open(m) {
